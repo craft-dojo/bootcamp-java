@@ -15,7 +15,7 @@ pageEncoding="UTF-8"%>
 
     <div class="col-lg-9 col-sm-8 col-md-8 col-xs-12 text-right">
       <a
-        href="${pageContext.request.contextPath}/roles/create"
+        href="${pageContext.request.contextPath}/roles/add"
         class="btn btn-sm btn-success"
         >Thêm mới</a
       >
@@ -32,10 +32,11 @@ pageEncoding="UTF-8"%>
           <table class="table" id="example">
             <thead>
               <tr>
-                <th>STT</th>
+                <th>ID</th>
                 <th>Tên Quyền</th>
                 <th>Mô Tả</th>
                 <th>Ngày tạo</th>
+                <th>Ngày cập nhật</th>
                 <th>Hành Động</th>
               </tr>
             </thead>
@@ -46,15 +47,16 @@ pageEncoding="UTF-8"%>
                 <td>${role.name}</td>
                 <td>${role.description}</td>
                 <td>${role.createdAt}</td>
+                <td>${role.updatedAt}</td>
                 <td>
                   <a
-                    href="${pageContext.request.contextPath}/roles/edit?id=${role.id}"
+                    href="${pageContext.request.contextPath}/roles/${role.id}/edit"
                     class="btn btn-sm btn-primary"
                     >Sửa</a
                   >
                   <form
                     style="display: inline"
-                    action="${pageContext.request.contextPath}/roles/delete"
+                    action="${pageContext.request.contextPath}/roles/${role.id}/delete"
                     method="post"
                     onsubmit="
                       return confirm('Are you sure? The action can\'t rollback!');"

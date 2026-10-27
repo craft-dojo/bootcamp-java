@@ -7,6 +7,7 @@ public class RoleResponseDTO {
   private String name;
   private String description;
   private LocalDateTime createdAt;
+  private LocalDateTime updatedAt;
 
   public int getId() {
     return id;
@@ -38,6 +39,14 @@ public class RoleResponseDTO {
 
   public void setCreatedAt(LocalDateTime createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public LocalDateTime getUpdatedAt() {
+    return updatedAt;
+  }
+
+  public void setUpdatedAt(LocalDateTime updatedAt) {
+    this.updatedAt = updatedAt;
   }
 
 }
