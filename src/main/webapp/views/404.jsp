@@ -17,6 +17,7 @@ pageEncoding="UTF-8"%>
   />
 </c:if>
 <c:set var="isForbidden" value="${code == 403}" />
+<c:set var="isServerError" value="${code == 500}" />
 
 <!DOCTYPE html>
 <html lang="en">
@@ -34,8 +35,9 @@ pageEncoding="UTF-8"%>
     />
 
     <title>
-      <c:choose> <c:when test="${isForbidden}">403 - Forbidden</c:when>
-      <c:otherwise>404 - Not Found</c:otherwise> </c:choose>
+      <c:choose> <c:when test="${isForbidden}">403 - Forbidden</c:when> <c:when
+      test="${isServerError}">500 - Server Error</c:when> <c:otherwise>404 - Not
+      Found</c:otherwise> </c:choose>
     </title>
 
     <!-- Bootstrap Core CSS -->
@@ -80,6 +82,11 @@ pageEncoding="UTF-8"%>
             <c:when test="${isForbidden}">
               <h1>403</h1>
               <h3 class="text-uppercase">Bạn không có quyền truy cập !</h3>
+            </c:when>
+
+            <c:when test="${isServerError}">
+              <h1>500</h1>
+              <h3 class="text-uppercase">Server đang có lỗi !</h3>
             </c:when>
 
             <c:otherwise>

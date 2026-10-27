@@ -2,12 +2,26 @@ package model;
 
 import java.time.LocalDateTime;
 
+import dto.response.RoleResponseDTO;
+
 public class Role {
   private int id;
   private String name;
   private String description;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
+
+  public static RoleResponseDTO toDTO(Role role) {
+    RoleResponseDTO dto = new RoleResponseDTO();
+
+    dto.setId(role.getId());
+    dto.setName(role.getName());
+    dto.setDescription(role.getDescription());
+    dto.setCreatedAt(role.getCreatedAt());
+    dto.setUpdatedAt(role.getUpdatedAt());
+
+    return dto;
+  }
 
   public int getId() {
     return id;

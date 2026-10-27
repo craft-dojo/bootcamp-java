@@ -31,4 +31,8 @@ public final class Navigator {
     resp.sendError(HttpServletResponse.SC_FORBIDDEN);
   }
 
+  public static void badRequest(HttpServletResponse resp) throws IOException {
+    resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+  }
+
 }
