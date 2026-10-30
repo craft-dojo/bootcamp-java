@@ -1,8 +1,8 @@
 package dto.request;
 
-public class CreateRoleDTO {
-  private String name;
-  private String description;
+public class RoleFormDTO {
+  private String name = "";
+  private String description = "";
 
   public String getName() {
     return name;

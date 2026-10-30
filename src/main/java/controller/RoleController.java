@@ -1,7 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import java.util.Map;
 import java.util.NoSuchElementException;
 
 import javax.servlet.ServletException;
@@ -10,11 +9,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import dto.request.CreateRoleDTO;
-import dto.request.UpdateRoleDTO;
+import dto.request.RoleFormDTO;
 import dto.response.RoleResponseDTO;
 import exceptions.BadRequestException;
 import exceptions.ValidationException;
+import helpers.FormState;
 import helpers.Navigator;
 import helpers.Parse;
 import helpers.Util;
@@ -48,7 +47,7 @@ public class RoleController extends HttpServlet {
 
 			// GET /roles/add - Form thêm quyền mới - role-add.jsp
 			if (segments.length == 1 && "add".equals(segments[0])) {
-				renderForm(req, resp, null, "", "", Map.of());
+				renderForm(req, resp, FormState.forCreate(new RoleFormDTO()));
 				return;
 			}
 
@@ -57,7 +56,7 @@ public class RoleController extends HttpServlet {
 				Integer id = Parse.integer(segments[0]);
 
 				RoleResponseDTO role = roleService.findById(id);
-				renderForm(req, resp, role.getId(), role.getName(), role.getDescription(), Map.of());
+				renderForm(req, resp, FormState.forEdit(role.getId(), toForm(role)));
 				return;
 
 			}
@@ -110,50 +109,45 @@ public class RoleController extends HttpServlet {
 	// helpers ------------------------------------------------------------------
 
 	private void handleCreate(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		String name = req.getParameter("name");
-		String description = req.getParameter("description");
-
-		CreateRoleDTO dto = new CreateRoleDTO();
-		dto.setName(name);
-		dto.setDescription(description);
+		RoleFormDTO dto = readForm(req);
 
 		try {
 			roleService.create(dto);
 			Navigator.redirect(req, resp, "/roles");
 		} catch (ValidationException e) {
-			renderForm(req, resp, null, name, description, e.getErrors());
+			renderForm(req, resp, FormState.forCreate(dto).withErrors(e.getErrors()));
 		}
 	}
 
 	private void handleUpdate(HttpServletRequest req, HttpServletResponse resp, int id)
 			throws ServletException, IOException {
-		String name = req.getParameter("name");
-		String description = req.getParameter("description");
-
-		UpdateRoleDTO dto = new UpdateRoleDTO();
-		dto.setName(name);
-		dto.setDescription(description);
-		dto.setId(id);
+		RoleFormDTO dto = readForm(req);
 
 		try {
-			roleService.update(dto);
+			roleService.update(id, dto);
 			Navigator.redirect(req, resp, "/roles");
 		} catch (ValidationException e) {
-			renderForm(req, resp, id, name, description, e.getErrors());
+			renderForm(req, resp, FormState.forEdit(id, dto).withErrors(e.getErrors()));
 		}
 	}
 
-	private void renderForm(HttpServletRequest req, HttpServletResponse resp, Integer id, String name, String description,
-			Map<String, String> errors) throws ServletException, IOException {
-		if (id != null) {
-			req.setAttribute("id", id);
-		}
-
-		req.setAttribute("name", name);
-		req.setAttribute("description", description);
-		req.setAttribute("errors", errors);
-
+	private void renderForm(HttpServletRequest req, HttpServletResponse resp, FormState<RoleFormDTO> form)
+			throws ServletException, IOException {
+		req.setAttribute("form", form);
 		Navigator.forward(req, resp, VIEW_FORM);
 	}
 
+	private static RoleFormDTO readForm(HttpServletRequest req) {
+		RoleFormDTO dto = new RoleFormDTO();
+		dto.setName(req.getParameter("name"));
+		dto.setDescription(req.getParameter("description"));
+		return dto;
+	}
+
+	private static RoleFormDTO toForm(RoleResponseDTO role) {
+		RoleFormDTO dto = new RoleFormDTO();
+		dto.setName(role.getName());
+		dto.setDescription(role.getDescription());
+		return dto;
+	}
 }

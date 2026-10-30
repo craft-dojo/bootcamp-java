@@ -41,11 +41,11 @@ pageEncoding="UTF-8"%>
               </tr>
             </thead>
             <tbody>
-              <c:forEach items="${roles}" var="role">
+            <c:forEach items="${roles}" var="role">
               <tr>
                 <td>${role.id}</td>
-                <td>${role.name}</td>
-                <td>${role.description}</td>
+                <td><c:out value="${role.name}" /></td>
+                <td><c:out value="${role.description}" /></td>
                 <td>${role.createdAt}</td>
                 <td>${role.updatedAt}</td>
                 <td>
@@ -58,17 +58,13 @@ pageEncoding="UTF-8"%>
                     style="display: inline"
                     action="${pageContext.request.contextPath}/roles/${role.id}/delete"
                     method="post"
-                    onsubmit="
-                      return confirm('Are you sure? The action can\'t rollback!');"
+                    onsubmit="return confirm('Bạn có chắc muốn xóa quyền này? Hành động không thể hoàn tác.');"
                   >
-                    <input type="hidden" name="id" value="${role.id}" />
-                    <button type="submit" class="btn btn-sm btn-danger">
-                      Xóa
-                    </button>
+                    <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
                   </form>
                 </td>
               </tr>
-              </c:forEach>
+            </c:forEach>
             </tbody>
           </table>
         </div>
