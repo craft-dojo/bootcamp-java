@@ -26,7 +26,7 @@ public class UserController extends HttpServlet {
   private static final long serialVersionUID = 1L;
   private static final String VIEW_LIST = "/views/user-table.jsp";
   private static final String VIEW_FORM = "/views/user-add.jsp";
-  private static final String VIEW_DETAIL = "/views/user-details.jsp";
+  private static final String VIEW_DETAILS = "/views/user-details.jsp";
 
   private final UserService userService;
   private final RoleService roleService;
@@ -61,6 +61,15 @@ public class UserController extends HttpServlet {
         UserResponseDTO user = userService.findById(id);
 
         renderForm(req, resp, FormState.forEdit(user.getId(), toForm(user)));
+        return;
+      }
+
+      // GET /users/{id}/details - Trang thông tin chi tiết của user -
+      // user-details.jsp
+      if (segments.length == 2 && "details".equals(segments[1])) {
+        Integer id = Parse.integer(segments[0]);
+        req.setAttribute("details", userService.findDetails(id));
+        Navigator.forward(req, resp, VIEW_DETAILS);
         return;
       }
 

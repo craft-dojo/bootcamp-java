@@ -9,10 +9,16 @@ import java.util.regex.Pattern;
 import org.mindrot.jbcrypt.BCrypt;
 
 import dto.request.UserFormDTO;
+import dto.response.TaskResponseDTO;
+import dto.response.UserDetailsDTO;
 import dto.response.UserResponseDTO;
+import helpers.Util;
 import helpers.Validate;
+import model.StatusId;
+import model.Task;
 import model.User;
 import repository.RoleRepository;
+import repository.TaskRepository;
 import repository.UserRepository;
 
 public class UserService {
@@ -29,10 +35,12 @@ public class UserService {
 
   private final UserRepository userRepository;
   private final RoleRepository roleRepository;
+  private final TaskRepository taskRepository;
 
   public UserService() {
     this.userRepository = new UserRepository();
     this.roleRepository = new RoleRepository();
+    this.taskRepository = new TaskRepository();
   }
 
   public List<UserResponseDTO> getAll() {
@@ -45,6 +53,32 @@ public class UserService {
 
   public UserResponseDTO findById(int id) {
     return User.toDTO(getOrThrow(id));
+  }
+
+  public UserDetailsDTO findDetails(int id) {
+    UserResponseDTO user = findById(id);
+
+    List<TaskResponseDTO> tasks = taskRepository
+        .findByUserId(id)
+        .stream()
+        .map(Task::toDTO)
+        .toList();
+
+    List<TaskResponseDTO> todo = TaskService.filterByStatus(tasks, StatusId.TODO);
+    List<TaskResponseDTO> inProgress = TaskService.filterByStatus(tasks, StatusId.IN_PROGRESS);
+    List<TaskResponseDTO> done = TaskService.filterByStatus(tasks, StatusId.DONE);
+    int total = tasks.size();
+
+    UserDetailsDTO userDetailsDTO = new UserDetailsDTO();
+    userDetailsDTO.setUser(user);
+    userDetailsDTO.setTodoTasks(todo);
+    userDetailsDTO.setInProgressTasks(inProgress);
+    userDetailsDTO.setDoneTasks(done);
+    userDetailsDTO.setTodoPercent(Util.percent(todo.size(), total));
+    userDetailsDTO.setInProgressPercent(Util.percent(inProgress.size(), total));
+    userDetailsDTO.setDonePercent(Util.percent(done.size(), total));
+
+    return userDetailsDTO;
   }
 
   public boolean create(UserFormDTO dto) {
