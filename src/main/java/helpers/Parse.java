@@ -45,4 +45,16 @@ public final class Parse {
     }
   }
 
+  public static LocalDate isoDate(String value) {
+    String text = trim(value);
+    if (text.isEmpty()) {
+      throw new BadRequestException("Ngày không được để trống");
+    }
+    try {
+      return LocalDate.parse(text);
+    } catch (DateTimeParseException e) {
+      throw new BadRequestException("Ngày phải theo định dạng yyyy-MM-dd", e);
+    }
+  }
+
 }

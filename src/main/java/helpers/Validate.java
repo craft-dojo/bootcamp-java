@@ -1,11 +1,24 @@
 package helpers;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 import exceptions.BadRequestException;
 import exceptions.ValidationException;
 
 public class Validate {
+
+  // common ----------------------------------------------------------------
+
+  public static void throwIfAny(Map<String, String> errors) {
+    if (!errors.isEmpty()) {
+      throw new ValidationException(errors);
+    }
+  }
+
+  public static void reject(Map<String, String> errors, String field, String message) {
+    errors.putIfAbsent(field, message);
+  }
 
   // String ----------------------------------------------------------------
 
@@ -29,6 +42,16 @@ public class Validate {
   public static Integer optionalInteger(Map<String, String> errors, String field, String label, String value,
       int min, int max) {
     return integer(errors, field, label, value, min, max, false);
+  }
+
+  // Date -------------------------------------------------------------------
+
+  public static LocalDate requiredDate(Map<String, String> errors, String field, String label, String value) {
+    return date(errors, field, label, value, true);
+  }
+
+  public static LocalDate optionalDate(Map<String, String> errors, String field, String label, String value) {
+    return date(errors, field, label, value, false);
   }
 
   // internal helpers -------------------------------------------------------
@@ -74,15 +97,21 @@ public class Validate {
     return text;
   }
 
-  // common ----------------------------------------------------------------
-
-  public static void throwIfAny(Map<String, String> errors) {
-    if (!errors.isEmpty()) {
-      throw new ValidationException(errors);
+  private static LocalDate date(Map<String, String> errors, String field, String label, String value,
+      boolean required) {
+    String text = Parse.trim(value);
+    if (text.isEmpty()) {
+      if (required) {
+        reject(errors, field, label + " không được để trống");
+      }
+      return null;
+    }
+    try {
+      return Parse.isoDate(text);
+    } catch (BadRequestException e) {
+      reject(errors, field, label + " không hợp lệ");
+      return null;
     }
   }
 
-  public static void reject(Map<String, String> errors, String field, String message) {
-    errors.putIfAbsent(field, message);
-  }
 }
