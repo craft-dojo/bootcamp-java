@@ -20,6 +20,7 @@ public class UserRepository {
             u.first_name,
             u.last_name,
             u.email,
+            u.password,
             u.phone,
             u.country,
             u.role_id,
@@ -137,6 +138,7 @@ public class UserRepository {
     user.setFirstName(rs.getString("first_name"));
     user.setLastName(rs.getString("last_name"));
     user.setEmail(rs.getString("email"));
+    user.setPassword(rs.getString("password"));
     user.setPhone(rs.getString("phone"));
     user.setCountry(rs.getString("country"));
     user.setRoleId(rs.getInt("role_id"));

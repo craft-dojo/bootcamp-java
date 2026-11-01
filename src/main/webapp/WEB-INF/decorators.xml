@@ -3,7 +3,7 @@
 <decorators defaultdir="/decorators">
 	<excludes>
 		<pattern>/404</pattern>
-		<pattern>/login</pattern>
+		<pattern>/auth/login</pattern>
 
 		<!-- Static assets -->
 		<pattern>/assets/*</pattern>

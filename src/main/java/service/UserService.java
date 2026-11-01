@@ -149,7 +149,7 @@ public class UserService {
   }
 
   private static String hashPassword(String raw) {
-    return BCrypt.hashpw(raw, BCrypt.gensalt(12));
+    return BCrypt.hashpw(raw, BCrypt.gensalt());
   }
 
   private User getOrThrow(int id) {
