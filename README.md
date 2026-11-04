@@ -7,6 +7,7 @@
 
 * [BC Java - Assignment 12 - JPA - 1](#bc-java---assignment-12---jpa---1)
     * [Requirements](#requirements)
+        * [1. Tạo RESTful API CRUD cho thực thể Student](#1-tạo-restful-api-crud-cho-thực-thể-student)
     * [Prerequisites](#prerequisites)
         * [Project Structure](#project-structure)
         * [Environment](#environment)
@@ -15,6 +16,18 @@
 <!-- TOC -->
 
 ## Requirements
+
+### 1. Tạo RESTful API CRUD cho thực thể Student
+
+- Mục tiêu: Kết nối thực thể JPA với RESTful API để thực hiện các thao tác cơ bản.
+- Đề bài:
+    1. Tạo thực thể `Student` với các trường: `id` (Primary Key, auto-generated), `name`, `email`, và `age`.
+    2. Viết các RESTful API sau:
+        - `POST /api/students`: Thêm mới sinh viên.
+        - `GET /api/students`: Lấy danh sách tất cả sinh viên.
+        - `GET /api/students/{id}`: Lấy thông tin sinh viên theo id.
+        - `PUT /api/students/{id}`: Cập nhật thông tin sinh viên theo id.
+        - `DELETE /api/students/{id}`: Xóa sinh viên theo id.
 
 ## Prerequisites
 
