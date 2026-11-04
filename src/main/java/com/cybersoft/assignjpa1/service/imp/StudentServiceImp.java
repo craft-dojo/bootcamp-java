@@ -94,4 +94,13 @@ public class StudentServiceImp implements StudentService {
         studentRepository.deleteById(id);
         return id;
     }
+
+    @Override
+    public List<StudentDTO> getStudentsByName(String keyword) {
+        return studentRepository
+                .findByNameContaining(keyword)
+                .stream()
+                .map(StudentDTO::mapToDTO)
+                .toList();
+    }
 }

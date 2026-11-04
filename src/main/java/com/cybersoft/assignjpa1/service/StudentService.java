@@ -13,5 +13,5 @@ public interface StudentService {
     StudentDTO insertStudent(InsertStudentRequest request);
     StudentDTO updateStudent(int userId, UpdateStudentRequest request);
     int deleteStudent(int id);
-
+    List<StudentDTO> getStudentsByName(String keyword);
 }

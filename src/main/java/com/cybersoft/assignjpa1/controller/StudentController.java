@@ -39,6 +39,14 @@ public class StudentController {
         return ResponseEntity.ok(baseResponse);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<BaseResponse> search(@RequestParam String name) {
+        List<StudentDTO> students = studentService.getStudentsByName(name);
+        BaseResponse baseResponse = BaseResponse.success(students);
+
+        return ResponseEntity.ok(baseResponse);
+    }
+
     @PostMapping
     public ResponseEntity<BaseResponse> insertStudent(@RequestBody InsertStudentRequest request) {
         StudentDTO insertedStudent = studentService.insertStudent(request);

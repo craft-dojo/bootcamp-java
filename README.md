@@ -3,17 +3,14 @@
 ![Java](https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white)
 ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJIDEA-000000.svg?logo=intellij-idea&logoColor=white)
 
-<!-- TOC -->
-
 * [BC Java - Assignment 12 - JPA - 1](#bc-java---assignment-12---jpa---1)
     * [Requirements](#requirements)
         * [1. Tạo RESTful API CRUD cho thực thể Student](#1-tạo-restful-api-crud-cho-thực-thể-student)
+        * [2. RESTful API với truy vấn JPQL](#2-restful-api-với-truy-vấn-jpql)
     * [Prerequisites](#prerequisites)
         * [Project Structure](#project-structure)
         * [Environment](#environment)
     * [Author](#author)
-
-<!-- TOC -->
 
 ## Requirements
 
@@ -28,6 +25,17 @@
         - `GET /api/students/{id}`: Lấy thông tin sinh viên theo id.
         - `PUT /api/students/{id}`: Cập nhật thông tin sinh viên theo id.
         - `DELETE /api/students/{id}`: Xóa sinh viên theo id.
+
+### 2. RESTful API với truy vấn JPQL
+
+- Mục tiêu: Sử dụng các truy vấn JPQL tùy chỉnh trong RESTful API.
+- Đề bài:
+    1. Tạo thực thể `Course` với các trường: `id`, `title`, và `duration`.
+    2. Viết các RESTful API:
+        - `GET /api/courses?durationGreaterThan={hours}`: Lấy danh sách các khóa học có thời lượng lớn hơn giá trị
+          `hours`.
+        - `GET /api/students/search?name={keyword}`: Lấy danh sách sinh viên có tên chứa từ khóa keyword.
+        - `GET /api/courses/count`: Trả về số lượng các khóa học hiện có.
 
 ## Prerequisites
 
