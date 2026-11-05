@@ -7,7 +7,9 @@ import java.sql.SQLException;
 public class DBConnection {
   private static final String URL = "jdbc:mysql://localhost:3307/CRM"
       + "?useUnicode=true"
-      + "&characterEncoding=UTF-8";
+      + "&characterEncoding=UTF-8"
+      + "&sslMode=DISABLED"
+      + "&allowPublicKeyRetrieval=true";
   private final static String USERNAME = "root";
   private final static String PASSWORD = "Root@1234";
 

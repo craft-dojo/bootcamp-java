@@ -10,6 +10,4 @@
 	<classpathentry kind="con" path="org.eclipse.jst.j2ee.internal.web.container"/>
 	<classpathentry kind="con" path="org.eclipse.jst.j2ee.internal.module.container"/>
 	<classpathentry kind="output" path="build/classes"/>
-	<!-- Fix: "The import javax.servlet cannot be resolved" in VSCode -->
-	<classpathentry kind="lib" path="d:/apache-tomcat-9.0.121/lib/servlet-api.jar"/>
 </classpath>
