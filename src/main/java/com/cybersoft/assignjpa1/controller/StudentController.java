@@ -81,6 +81,14 @@ public class StudentController {
         return ResponseEntity.ok(baseResponse);
     }
 
+    @PostMapping("/{studentId}/courses/{courseId}")
+    public ResponseEntity<BaseResponse> addStudentInToCourse(@PathVariable int studentId, @PathVariable int courseId) {
+        studentService.addStudentToCourse(studentId, courseId);
+        BaseResponse baseResponse = BaseResponse.success(null, "Registered new course successful");
+
+        return ResponseEntity.ok(baseResponse);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<BaseResponse> updateStudent(@PathVariable int id, @RequestBody UpdateStudentRequest request) {
         StudentDTO updatedStudent = studentService.updateStudent(id, request);
@@ -93,6 +101,14 @@ public class StudentController {
     public ResponseEntity<BaseResponse> deleteStudent(@PathVariable int id) {
         int studentIdDeleted = studentService.deleteStudent(id);
         BaseResponse baseResponse = BaseResponse.success(studentIdDeleted, "Deleted Successfully");
+
+        return ResponseEntity.ok(baseResponse);
+    }
+
+    @DeleteMapping("/{studentId}/courses/{courseId}")
+    public ResponseEntity<BaseResponse> removeStudentOutCourse(@PathVariable int studentId, @PathVariable int courseId) {
+        studentService.removeStudentOutCourse(studentId, courseId);
+        BaseResponse baseResponse = BaseResponse.success(null, "Unsubscription student out of course successfully");
 
         return ResponseEntity.ok(baseResponse);
     }

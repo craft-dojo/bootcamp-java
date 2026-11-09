@@ -16,5 +16,7 @@ public interface StudentService {
     int deleteStudent(int id);
     List<StudentDTO> getStudentsByName(String keyword);
     List<CourseDTO> getCoursesRegisterByStudentId(int userId);
+    void addStudentToCourse(int studentId, int courseId);
+    void removeStudentOutCourse(int studentId, int courseId);
 
 }

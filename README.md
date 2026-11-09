@@ -8,6 +8,7 @@
         * [1. Tạo RESTful API CRUD cho thực thể Student](#1-tạo-restful-api-crud-cho-thực-thể-student)
         * [2. RESTful API với truy vấn JPQL](#2-restful-api-với-truy-vấn-jpql)
         * [3. RESTful API quản lý quan hệ One-to-Many](#3-restful-api-quản-lý-quan-hệ-one-to-many)
+        * [4. RESTful API quản lý quan hệ Many-to-Many](#4-restful-api-quản-lý-quan-hệ-many-to-many)
     * [Prerequisites](#prerequisites)
         * [Project Structure](#project-structure)
         * [Environment](#environment)
@@ -48,6 +49,18 @@
          - `POST /api/students/{studentId}/courses`: Thêm một danh sách khóa học mà sinh viên đã đăng ký.
          - `GET /api/students/{studentId}/courses`: Lấy danh sách tất cả các khóa học mà một sinh viên đã đăng ký.
          - `GET /api/courses/{courseId}/students`: Lấy danh sách sinh viên đăng ký vào một khóa học cụ thể.
+
+### 4. RESTful API quản lý quan hệ Many-to-Many
+
+- Mục tiêu: Triển khai RESTful API cho quan hệ Many-to-Many giữa `Student` và `Course`.
+- Đề bài:
+    1. Một `Student` có thể tham gia nhiều `Course`, và một `Course` có thể có nhiều `Student`. Tạo quan hệ
+       **Many-to-Many** thông qua bảng trung gian.
+    2. Viết các RESTful API:
+         - `POST /api/students/{studentId}/courses/{courseId}`: Thêm một sinh viên vào một khóa học.
+         - `DELETE /api/students/{studentId}/courses/{courseId}`: Hủy đăng ký của sinh viên khỏi một khóa học.
+         - `GET /api/courses/{courseId}/students`: Lấy danh sách tất cả sinh viên trong một khóa học.
+         - `GET /api/students/{studentId}/courses`: Lấy danh sách các khóa học mà sinh viên tham gia.
 
 ## Prerequisites
 

@@ -40,4 +40,10 @@ public class StudentEntity {
         registration.setStudent(this);
     }
 
+    public void removeRegistration(RegistrationEntity registration) {
+        this.registrations.remove(this);
+        registration.setCourse(null);
+        registration.setStudent(null);
+    }
+
 }

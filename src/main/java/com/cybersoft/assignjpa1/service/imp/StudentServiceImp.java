@@ -2,6 +2,7 @@ package com.cybersoft.assignjpa1.service.imp;
 
 import com.cybersoft.assignjpa1.dto.CourseDTO;
 import com.cybersoft.assignjpa1.dto.StudentDTO;
+import com.cybersoft.assignjpa1.entity.CourseEntity;
 import com.cybersoft.assignjpa1.entity.RegistrationEntity;
 import com.cybersoft.assignjpa1.entity.StudentEntity;
 import com.cybersoft.assignjpa1.repository.CourseRepository;
@@ -72,6 +73,26 @@ public class StudentServiceImp implements StudentService {
     }
 
     @Override
+    public void addStudentToCourse(int studentId, int courseId) {
+
+        StudentEntity studentExisting = studentRepository
+                .findById(studentId)
+                .orElseThrow(() -> new IllegalArgumentException("Student is not found"));
+
+        CourseEntity courseEntity = courseRepository
+                .findById(courseId)
+                .orElseThrow(() -> new IllegalArgumentException("Course not found"));
+
+        RegistrationEntity registerEntity = RegistrationEntity
+                .builder()
+                .course(courseEntity)
+                .student(studentExisting)
+                .build();
+        studentExisting.addRegistration(registerEntity);
+        studentRepository.save(studentExisting);
+    }
+
+    @Override
     public StudentDTO updateStudent(int userId, UpdateStudentRequest request) {
 
         StudentEntity student = studentRepository
@@ -126,4 +147,24 @@ public class StudentServiceImp implements StudentService {
                 .toList();
     }
 
+    @Override
+    public void removeStudentOutCourse(int studentId, int courseId) {
+        StudentEntity studentExisting = studentRepository
+                .findById(studentId)
+                .orElseThrow(() -> new IllegalArgumentException("Student is not found"));
+
+        CourseEntity courseEntity = courseRepository
+                .findById(courseId)
+                .orElseThrow(() -> new IllegalArgumentException("Course not found"));
+
+        RegistrationEntity registrationEntity = studentExisting
+                .getRegistrations()
+                .stream()
+                .filter(register -> register.getCourse().equals(courseEntity))
+                .findFirst()
+                .orElse(null);
+
+        studentExisting.removeRegistration(registrationEntity);
+        studentRepository.save(studentExisting);
+    }
 }
