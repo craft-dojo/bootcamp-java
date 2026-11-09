@@ -11,6 +11,7 @@ public interface StudentRepository extends JpaRepository<StudentEntity, Integer>
 
     StudentEntity findByEmail(String email);
     List<StudentEntity> findByNameContaining(String name);
+    List<StudentEntity> findByRegistrationsCourseId(int courseId);
 }
 
 

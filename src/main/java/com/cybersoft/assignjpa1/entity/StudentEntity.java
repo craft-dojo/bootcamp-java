@@ -6,6 +6,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity(name = "students")
 @Getter
@@ -28,5 +30,14 @@ public class StudentEntity {
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
+    @Builder.Default
+    private List<RegistrationEntity> registrations = new ArrayList<>();
+
+    public void addRegistration(RegistrationEntity registration) {
+        this.registrations.add(registration);
+        registration.setStudent(this);
+    }
 
 }

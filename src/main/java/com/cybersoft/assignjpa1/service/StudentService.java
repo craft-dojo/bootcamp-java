@@ -1,5 +1,6 @@
 package com.cybersoft.assignjpa1.service;
 
+import com.cybersoft.assignjpa1.dto.CourseDTO;
 import com.cybersoft.assignjpa1.dto.StudentDTO;
 import com.cybersoft.assignjpa1.request.InsertStudentRequest;
 import com.cybersoft.assignjpa1.request.UpdateStudentRequest;
@@ -14,4 +15,6 @@ public interface StudentService {
     StudentDTO updateStudent(int userId, UpdateStudentRequest request);
     int deleteStudent(int id);
     List<StudentDTO> getStudentsByName(String keyword);
+    List<CourseDTO> getCoursesRegisterByStudentId(int userId);
+
 }

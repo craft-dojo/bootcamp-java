@@ -1,7 +1,11 @@
 package com.cybersoft.assignjpa1.service.imp;
 
+import com.cybersoft.assignjpa1.dto.CourseDTO;
 import com.cybersoft.assignjpa1.dto.StudentDTO;
+import com.cybersoft.assignjpa1.entity.RegistrationEntity;
 import com.cybersoft.assignjpa1.entity.StudentEntity;
+import com.cybersoft.assignjpa1.repository.CourseRepository;
+import com.cybersoft.assignjpa1.repository.RegistrationRepository;
 import com.cybersoft.assignjpa1.repository.StudentRepository;
 import com.cybersoft.assignjpa1.request.InsertStudentRequest;
 import com.cybersoft.assignjpa1.request.UpdateStudentRequest;
@@ -15,10 +19,15 @@ import java.util.List;
 public class StudentServiceImp implements StudentService {
 
     private final StudentRepository studentRepository;
+    private final CourseRepository courseRepository;
+    private final RegistrationRepository registrationRepository;
 
     @Autowired
-    public StudentServiceImp(StudentRepository studentRepository) {
+    public StudentServiceImp(StudentRepository studentRepository, CourseRepository courseRepository,
+                             RegistrationRepository registrationRepository) {
         this.studentRepository = studentRepository;
+        this.courseRepository = courseRepository;
+        this.registrationRepository = registrationRepository;
     }
 
     @Override
@@ -103,4 +112,18 @@ public class StudentServiceImp implements StudentService {
                 .map(StudentDTO::mapToDTO)
                 .toList();
     }
+
+    @Override
+    public List<CourseDTO> getCoursesRegisterByStudentId(int studentId) {
+        if (!studentRepository.existsById(studentId)) {
+            throw new IllegalArgumentException("Student not found with id: " + studentId);
+        }
+
+        return courseRepository
+                .findByRegistrationsStudentId(studentId)
+                .stream()
+                .map(CourseDTO::mapToDTO)
+                .toList();
+    }
+
 }

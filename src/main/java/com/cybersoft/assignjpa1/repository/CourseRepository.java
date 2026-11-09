@@ -8,4 +8,6 @@ import java.util.List;
 public interface CourseRepository extends JpaRepository<CourseEntity, Integer> {
 
     List<CourseEntity> findByDurationGreaterThan(int duration);
+    List<CourseEntity> findByRegistrationsStudentId(int studentId);
+
 }
