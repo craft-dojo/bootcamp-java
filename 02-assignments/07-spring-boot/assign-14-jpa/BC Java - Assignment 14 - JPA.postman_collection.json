@@ -1,0 +1,561 @@
+{
+  "info": {
+    "_postman_id": "f6699255-ac33-4daa-9b28-fb5c69450f8d",
+    "name": "BC Java - Assignment 14 - JPA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31191982"
+  },
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get list students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint1}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new student",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"bich.tran@example.com\",\r\n    \"name\": \"Tran Thi Bich\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint1}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enrolling course",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint1}}/1/courses/3",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint1}}",
+                "1",
+                "courses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get list courses by student Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint1}}/1/courses",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint1}}",
+                "1",
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get list products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint2}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint2}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint2}}/1",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint2}}",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Dell Superpower V2\",\r\n    \"price\": 4100,\r\n    \"description\": \"Integrated AI\",\r\n    \"categoryId\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint2}}/2",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint2}}",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete product by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint2}}/3",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint2}}",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Dell Superpower\",\r\n    \"price\": 4000,\r\n    \"description\": \"Integrated AI\",\r\n    \"categoryId\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint2}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint2}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get all customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"test product\",\r\n    \"price\": 1234,\r\n    \"categoryId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint9}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint9}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create a new user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"ngkhang\",\r\n    \"email\": \"khang.nguyen@example.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint7}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint7}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get orders sort by total amount with limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint8}}/top",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint8}}",
+                "top"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get orders with created at",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint8}}/search?createdAt=2026-11-01",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint8}}",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "createdAt",
+                  "value": "2026-11-01"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Search by author",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint3}}/search?author=sen",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint3}}",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "sen"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search with range price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint3}}/search?minPrice=90000&maxPrice=200000",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint3}}",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "minPrice",
+                  "value": "90000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "200000"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get list empolyees with pagination and sort",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint6}}?page=0&size=5&sort=salary,desc",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint6}}"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "salary,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get list product by category id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint4}}/1/products",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint4}}",
+                "1",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new category",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"PC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint4}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint4}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a new product by category id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"iPad Air\",\r\n    \"price\": 1200.9,\r\n    \"description\": \"Best perfomance\",\r\n    \"categoryId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint4}}/2/products",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint4}}",
+                "2",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Create a new course",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Java and Spring Boot\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/{{endpoint5}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "{{endpoint5}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "endpoint1",
+      "value": "students"
+    },
+    {
+      "key": "endpoint2",
+      "value": "products"
+    },
+    {
+      "key": "endpoint3",
+      "value": "books"
+    },
+    {
+      "key": "endpoint4",
+      "value": "categories"
+    },
+    {
+      "key": "endpoint5",
+      "value": "courses"
+    },
+    {
+      "key": "endpoint6",
+      "value": "employees"
+    },
+    {
+      "key": "endpoint7",
+      "value": "users"
+    },
+    {
+      "key": "endpoint8",
+      "value": "orders"
+    },
+    {
+      "key": "endpoint9",
+      "value": "customers"
+    }
+  ]
+}
