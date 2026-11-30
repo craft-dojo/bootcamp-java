@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<decorators defaultdir="/decorators">
+	<excludes>
+		<pattern>/404</pattern>
+		<pattern>/auth/login</pattern>
+
+		<!-- Static assets -->
+		<pattern>/assets/*</pattern>
+	</excludes>
+
+	<decorator name="default" page="layout.jsp">
+		<pattern>/*</pattern>
+	</decorator>
+</decorators>
