@@ -12,3 +12,6 @@ spring:
 
 jwt:
   key: ZdQhKkRX1pvraPjzf+ahUk/NkiWLI/N5assC23jlfjM=
+
+file:
+  path: D:\github.com\ngkhang-dev-lab\bc-java\01-modules\08-final-capstone-example\uniclub14\upload
