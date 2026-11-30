@@ -5,11 +5,10 @@ import com.cybersoft.uniclub14.repository.UserRepository;
 import com.cybersoft.uniclub14.request.SignInRequest;
 import com.cybersoft.uniclub14.services.AuthenticationService;
 import com.cybersoft.uniclub14.utils.JwtUtils;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class AuthenticationServiceImp implements AuthenticationService {
@@ -19,7 +18,8 @@ public class AuthenticationServiceImp implements AuthenticationService {
     private final JwtUtils jwtUtils;
 
     @Autowired
-    public AuthenticationServiceImp(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtils jwtUtils) {
+    public AuthenticationServiceImp(
+        UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtils jwtUtils) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtUtils = jwtUtils;
@@ -34,7 +34,7 @@ public class AuthenticationServiceImp implements AuthenticationService {
             UserEntity userLogged = users.getFirst();
 
             if (passwordEncoder.matches(request.password(), userLogged.getPassword())) {
-                token = jwtUtils.generateToken(userLogged.getEmail());
+                token = jwtUtils.generateToken(userLogged.getRole().getName());
             } else {
                 System.out.println("Login Failed");
             }
