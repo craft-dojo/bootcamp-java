@@ -1,8 +1,10 @@
 package com.cybersoft.uniclub14.entity;
 
 import jakarta.persistence.*;
-import java.util.List;
+
 import lombok.*;
+
+import java.util.List;
 
 @Entity(name = "role")
 @Getter
@@ -12,13 +14,12 @@ import lombok.*;
 @AllArgsConstructor
 public class RoleEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-  private String name;
+    private String name;
 
-  @OneToMany(mappedBy = "role")
-  private List<UserEntity> users;
-
+    @OneToMany(mappedBy = "role")
+    private List<UserEntity> users;
 }

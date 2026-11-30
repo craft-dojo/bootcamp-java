@@ -1,13 +1,12 @@
 package com.cybersoft.uniclub14.filter;
 
 import com.cybersoft.uniclub14.utils.JwtUtils;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
@@ -17,6 +16,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class CustomTokenFilter extends OncePerRequestFilter {
 
@@ -24,8 +27,8 @@ public class CustomTokenFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(
-        HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-        throws ServletException, IOException {
+            HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
 
         String headerAuthor = request.getHeader("Authorization");
 
@@ -41,7 +44,7 @@ public class CustomTokenFilter extends OncePerRequestFilter {
                 list.add(authority);
 
                 UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken("", "", list);
+                        new UsernamePasswordAuthenticationToken("", "", list);
                 securityContext.setAuthentication(authentication);
             }
         }

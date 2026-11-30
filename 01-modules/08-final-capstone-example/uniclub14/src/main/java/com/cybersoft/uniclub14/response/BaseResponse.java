@@ -13,10 +13,6 @@ public class BaseResponse {
     private Object data;
 
     public static BaseResponse success(Object data) {
-        return BaseResponse.builder()
-                .code(200)
-                .message("success")
-                .data(data)
-                .build();
+        return BaseResponse.builder().code(200).message("success").data(data).build();
     }
 }
