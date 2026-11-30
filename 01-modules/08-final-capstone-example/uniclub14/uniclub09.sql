@@ -83,9 +83,9 @@ CREATE TABLE wishlist(
 CREATE TABLE user(
 	id int auto_increment,
 	email varchar(50),
-	password varchar(50),
+	password varchar(255),
 	full_name varchar(255),
-	
+
 	primary key(id)
 );
 
@@ -97,8 +97,8 @@ CREATE TABLE review(
 	content text,
 	create_date timestamp default now(),
 	images text,
-	
-	primary key(id)	
+
+	primary key(id)
 );
 
 CREATE TABLE comment(
@@ -108,7 +108,7 @@ CREATE TABLE comment(
 	id_reply int,
 	content text,
 	create_date timestamp default now(),
-	
+
 	primary key(id)
 );
 
@@ -116,7 +116,7 @@ CREATE TABLE post(
 	id int auto_increment,
 	content text,
 	create_date timestamp default now(),
-	
+
 	primary key(id)
 );
 
@@ -128,65 +128,75 @@ CREATE TABLE product(
 	price double,
 	id_brand int,
 	create_date timestamp default now(),
-	
-	primary key(id)	
+
+	primary key(id)
 );
 
 CREATE TABLE brand(
 	id int auto_increment,
 	name varchar(50),
-	
+
 	primary key(id)
 );
 
 CREATE TABLE tag(
 	id int auto_increment,
 	name varchar(50),
-	
+
 	primary key(id)
 );
 
 CREATE TABLE category(
 	id int auto_increment,
 	name varchar(50),
-	
+
 	primary key(id)
 );
 
 CREATE TABLE product_brand(
 	id_brand int,
 	id_product int,
-	
+
 	primary key(id_brand, id_product)
 );
 
 CREATE TABLE product_tag(
 	id_tag int,
 	id_product int,
-	
+
 	primary key(id_tag, id_product)
 );
 
 CREATE TABLE product_category(
 	id_category int,
 	id_product int,
-	
+
 	primary key(id_category, id_product)
 );
 
 CREATE TABLE post_category(
 	id_category int,
 	id_post int,
-	
+
 	primary key(id_category, id_post)
 );
 
 CREATE TABLE country(
 	id int auto_increment,
 	name varchar(255),
-	
+
 	primary key(id)
 );
+
+CREATE TABLE role (
+	id int auto_increment,
+	name varchar(20),
+
+	primary key(id)
+);
+
+ALTER TABLE user ADD COLUMN role_id INT;
+ALTER TABLE user ADD CONSTRAINT FK_role_id_user FOREIGN KEY (role_id) REFERENCES role(id);
 
 ALTER TABLE variant ADD CONSTRAINT FK_id_product_variant FOREIGN KEY(id_product) REFERENCES product(id);
 ALTER TABLE variant ADD CONSTRAINT FK_id_color_variant FOREIGN KEY(id_color) REFERENCES color(id);
@@ -223,4 +233,3 @@ ALTER TABLE product_tag ADD CONSTRAINT FK_id_category_product_tag FOREIGN KEY(id
 
 ALTER TABLE product_brand ADD CONSTRAINT FK_id_product_product_brand FOREIGN KEY(id_product) REFERENCES product(id);
 ALTER TABLE product_brand ADD CONSTRAINT FK_id_brand_product_brand FOREIGN KEY(id_brand) REFERENCES brand(id);
-
