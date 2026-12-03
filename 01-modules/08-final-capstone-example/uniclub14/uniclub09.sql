@@ -4,14 +4,14 @@ USE uniclub;
 CREATE TABLE color(
 	id int auto_increment,
 	name varchar(20),
-	
+
 	primary key(id)
 );
 
 CREATE TABLE size(
 	id int auto_increment,
 	name varchar(20),
-	
+
 	primary key(id)
 );
 
@@ -22,9 +22,9 @@ CREATE TABLE variant(
 	id_size int,
 	images text,
 	quantity int,
-	price decimal,
+	price decimal(12,2),
 	create_date timestamp default now(),
-	
+
 	primary key(sku)
 );
 
@@ -32,24 +32,26 @@ CREATE TABLE order_variant(
 	id_order int,
 	sku_variant int,
 	quantity int,
-	price decimal,
-	
+	price decimal(12,2),
+
 	primary key(id_order,sku_variant)
 );
 
 CREATE TABLE orders(
 	id int auto_increment,
-	total double,
+	total decimal(12,2),
 	note text,
 	id_payment int,
 	id_user int,
+	id_billing_details int,
 	create_date timestamp default now(),
-	
+
 	primary key(id)
 );
 
 CREATE TABLE billing_details(
 	id int auto_increment,
+	id_user int,
 	first_name varchar(50),
 	last_name varchar(50),
 	company_name varchar(50),
@@ -61,7 +63,7 @@ CREATE TABLE billing_details(
 	phone varchar(12),
 	email varchar(255),
 	create_date timestamp default now(),
-	
+
 	primary key(id)
 );
 
@@ -69,14 +71,14 @@ CREATE TABLE payment_method(
 	id int auto_increment,
 	name varchar(50),
 	description text,
-	
+
 	primary key(id)
 );
 
 CREATE TABLE wishlist(
 	id_product int,
 	id_user int,
-	
+
 	primary key(id_product,id_user)
 );
 
@@ -125,7 +127,7 @@ CREATE TABLE product(
 	name varchar(255),
 	description text,
 	information text,
-	price double,
+	price decimal(12,2),
 	id_brand int,
 	create_date timestamp default now(),
 
@@ -207,8 +209,10 @@ ALTER TABLE order_variant ADD CONSTRAINT FK_sku_variant_order_variant FOREIGN KE
 
 ALTER TABLE orders ADD CONSTRAINT FK_id_payment_order FOREIGN KEY(id_payment) REFERENCES payment_method(id);
 ALTER TABLE orders ADD CONSTRAINT FK_id_user_order FOREIGN KEY(id_user) REFERENCES user(id);
+ALTER TABLE orders ADD CONSTRAINT FK_id_billing_details_order FOREIGN KEY(id_billing_details) REFERENCES billing_details(id);
 
 ALTER TABLE billing_details ADD CONSTRAINT FK_id_country_billing_details FOREIGN KEY(id_country) REFERENCES country(id);
+ALTER TABLE billing_details ADD CONSTRAINT FK_id_user_billing_details FOREIGN KEY(id_user) REFERENCES user(id);
 
 ALTER TABLE wishlist ADD CONSTRAINT FK_id_product_wishlist FOREIGN KEY(id_product) REFERENCES product(id);
 ALTER TABLE wishlist ADD CONSTRAINT FK_id_user_wishlist FOREIGN KEY(id_user) REFERENCES user(id);
@@ -218,7 +222,7 @@ ALTER TABLE review ADD CONSTRAINT FK_id_user_review FOREIGN KEY(id_user) REFEREN
 
 ALTER TABLE comment ADD CONSTRAINT FK_id_user_comment FOREIGN KEY(id_user) REFERENCES user(id);
 ALTER TABLE comment ADD CONSTRAINT FK_id_post_comment FOREIGN KEY(id_post) REFERENCES post(id);
-ALTER TABLE comment ADD CONSTRAINT FK_id_reply_comment FOREIGN KEY(id_reply) REFERENCES post(id);
+ALTER TABLE comment ADD CONSTRAINT FK_id_reply_comment FOREIGN KEY(id_reply) REFERENCES comment(id);
 
 ALTER TABLE product ADD CONSTRAINT FK_id_brand_product FOREIGN KEY(id_brand) REFERENCES brand(id);
 
