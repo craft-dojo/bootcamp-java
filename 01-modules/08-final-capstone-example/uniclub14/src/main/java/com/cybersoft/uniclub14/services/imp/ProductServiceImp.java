@@ -1,13 +1,16 @@
 package com.cybersoft.uniclub14.services.imp;
 
 import com.cybersoft.uniclub14.entity.*;
+import com.cybersoft.uniclub14.exception.SaveDatabaseException;
 import com.cybersoft.uniclub14.repository.ProductRepository;
 import com.cybersoft.uniclub14.repository.VariantRepository;
 import com.cybersoft.uniclub14.request.InsertProductRequest;
 import com.cybersoft.uniclub14.services.FileServices;
 import com.cybersoft.uniclub14.services.ProductService;
 import com.cybersoft.uniclub14.utils.CheckSumUtils;
+
 import jakarta.transaction.Transactional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -53,7 +56,11 @@ public class ProductServiceImp implements ProductService {
                             .size(size)
                             .build();
 
-            variantRepository.save(newVariant);
+            try {
+                variantRepository.save(newVariant);
+            } catch (Exception e) {
+                throw new SaveDatabaseException(e.getMessage());
+            }
         }
     }
 }

@@ -16,4 +16,12 @@ public class GlobalException {
 
         return ResponseEntity.ok(baseResponse);
     }
+
+    @ExceptionHandler(exception = {SaveDatabaseException.class})
+    public ResponseEntity<?> handleSaveDatabaseException() {
+        BaseResponse baseResponse =
+                BaseResponse.builder().code(301).message("Lỗi lưu database").build();
+
+        return ResponseEntity.ok(baseResponse);
+    }
 }
