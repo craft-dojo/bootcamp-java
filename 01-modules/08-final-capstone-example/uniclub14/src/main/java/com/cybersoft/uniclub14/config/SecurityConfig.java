@@ -45,6 +45,7 @@ public class SecurityConfig {
 
                     // Authorization
                     request.requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN");
+                    request.requestMatchers(HttpMethod.GET, "/products").permitAll();
 
                     // Bất kỳ request nào cũng phải chứng thực
                     request.anyRequest().authenticated();

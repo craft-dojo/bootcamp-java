@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 @Entity(name = "product")
 @Getter
@@ -28,4 +29,7 @@ public class ProductEntity {
     @ManyToOne
     @JoinColumn(name = "id_brand")
     private BrandEntity brand;
+
+    @OneToMany(mappedBy = "product")
+    private List<VariantEntity> variants;
 }
