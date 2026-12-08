@@ -10,6 +10,14 @@ spring:
       ddl-auto: none
     show-sql: true
 
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: redis123
+      database: 0
+      timeout: 3000ms
+
 jwt:
   key: ZdQhKkRX1pvraPjzf+ahUk/NkiWLI/N5assC23jlfjM=
 

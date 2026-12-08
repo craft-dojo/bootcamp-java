@@ -6,3 +6,54 @@ services:
       - MYSQL_ROOT_PASSWORD=Root@1234
     ports:
       - '3307:3306'
+
+  redis:
+    image: redis:8-alpine
+    container_name: redis-local
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - redis123
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - redis-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # UI tương tác với Redis
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: redis-insight-local
+    restart: unless-stopped
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis-insight-data:/data
+    networks:
+      - redis-network
+
+networks:
+  redis-network:
+    name: redis-local-network
+    driver: bridge
+
+volumes:
+  redis-data:
+    name: redis-local-data
+  redis-insight-data:
+    name: redis-local-insight-data

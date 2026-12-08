@@ -13,13 +13,21 @@ import com.cybersoft.uniclub14.utils.CheckSumUtils;
 import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
+
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
 @Service
 public class ProductServiceImp implements ProductService {
+    private static final String PRODUCT_CACHE_KEY = "product";
+
+    @Autowired private StringRedisTemplate stringRedisTemplate;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired private FileServices fileServices;
 
@@ -68,9 +76,31 @@ public class ProductServiceImp implements ProductService {
         }
     }
 
-    @Cacheable(value = "product")
     @Override
     public List<ProductDTO> getProducts() {
-        return productRepository.findAll().stream().map(ProductDTO::mapToDTO).toList();
+        try {
+            String cachedData = stringRedisTemplate.opsForValue().get(PRODUCT_CACHE_KEY);
+
+            if (cachedData != null) {
+                return objectMapper.readValue(cachedData, new TypeReference<List<ProductDTO>>() {});
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
+
+        List<ProductDTO> products =
+                productRepository.findAll().stream().map(ProductDTO::mapToDTO).toList();
+
+        // 3. Lưu dữ liệu vào Redis
+        try {
+            String json = objectMapper.writeValueAsString(products);
+
+            stringRedisTemplate.opsForValue().set(PRODUCT_CACHE_KEY, json);
+
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+        return products;
     }
 }
